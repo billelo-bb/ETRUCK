@@ -1,0 +1,318 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background-color: #f5f6fa;
+    display: flex;
+    height: 100vh;
+    position: relative;
+}
+
+.sidebar {
+    width: 250px;
+    background-color: #ffffff;
+    padding: 30px 20px;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+}
+
+.sidebar h2 {
+    font-size: 24px;
+    margin-bottom: 30px;
+    color: #3b60f7;
+}
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: #333;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    transition: 0.3s;
+    font-size: 16px;
+}
+
+.sidebar a.active, .sidebar a:hover {
+    background-color: #e6f2ff;
+    color: #3b60f7;
+}
+
+.sidebar i {
+    margin-right: 10px;
+}
+
+.content {
+    flex: 1;
+    padding: 40px;
+    position: relative;
+}
+
+.content header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.content header img {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 50%;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.content header h1 {
+    font-size: 26px;
+    margin: 0;
+    color: #222;
+}
+
+.content header p {
+    font-size: 18px;
+    margin: 0;
+    color: #555;
+}
+
+.section {
+    display: none;
+    margin-top: 40px;
+    background: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    position: relative;
+}
+
+.section.active {
+    display: block;
+}
+
+section h2 {
+    font-size: 22px;
+    margin-bottom: 15px;
+    color: #3b60f7;
+}
+
+section p {
+    font-size: 16px;
+    color: #444;
+    margin: 8px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+table th, table td {
+    padding: 10px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+table th {
+    background-color: #3b60f7;
+    color: white;
+}
+
+.vehicle-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.vehicle-card {
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.vehicle-card:hover {
+    transform: scale(1.05);
+}
+
+.vehicle-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.vehicle-card p {
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+.overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 999;
+}
+
+.reservation-form {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    z-index: 1001;
+    width: 400px;
+}
+
+.reservation-form h3 {
+    margin-bottom: 15px;
+    color: #3b60f7;
+}
+
+.reservation-form label {
+    display: block;
+    margin: 10px 0 5px;
+}
+
+.reservation-form input,
+.reservation-form select {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.reservation-form button {
+    background: #3b60f7;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.reservation-form button:hover {
+    background: #2a4cd6;
+}
+
+.reservation-form .close-btn {
+    background: #dc3545;
+    margin-left: 10px;
+}
+
+.vehicle-details {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    z-index: 1000;
+    width: 300px;
+}
+
+.vehicle-details .button-container {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.vehicle-details .reserve-btn {
+    background: #3b60f7;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.vehicle-details .reserve-btn:hover {
+    background: #2a4cd6;
+}
+
+.vehicle-details .close-btn {
+    background: #dc3545;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.vehicle-details .close-btn:hover {
+    background: #c82333;
+}
+
+.notification {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 10px 20px;
+    border-radius: 5px;
+    color: white;
+    font-size: 16px;
+    z-index: 1002;
+    opacity: 0;
+    background: rgba(0, 0, 0, 0.85);
+    transition: opacity 0.5s ease-in-out;
+}
+
+.notification.success {
+    background: rgba(40, 167, 69, 0.85);
+}
+
+.notification.error {
+    background: rgba(220, 53, 69, 0.85);
+}
+
+.notification.visible {
+    opacity: 1;
+}
+
+#profile-edit input,
+#profile-edit button {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+#profile-edit button {
+    width: auto;
+    background: #3b60f7;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+#profile-edit button[type="button"] {
+    background: #dc3545;
+    margin-left: 10px;
+}
+
+#profile-view button {
+    background: #3b60f7;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 15px;
+}

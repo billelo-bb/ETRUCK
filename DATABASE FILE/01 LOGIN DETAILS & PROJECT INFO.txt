@@ -1,0 +1,22 @@
+**Database Name: rentaldb**
+
+**Developed by BENTEKHICI Bellal & BERRAZI Aimmane**
+
+**Recommended PHP Version 5.6.3 and 7.4.12**
+
+After Setup, go to URL: "http://localhost/E-TRUCK"
+
+Remember: Do not change the project's folder name without updating the code
+
+
+**Login Details** 
+
+--admin login
+
+Username: admin
+Password: admin123
+
+--customer login
+
+Username: papa
+Password: papaPAPA1&

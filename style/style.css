@@ -1,0 +1,217 @@
+/* General Styles */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f3f4f6;
+}
+
+.dropdown-menu {
+    transition: all 0.3s ease-in-out;
+    transform: translateY(-10px);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.dropdown-menu.active {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.dropdown-menu a {
+    color: #000000 !important; /* Black color for dropdown links */
+    transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+.dropdown-menu a:hover {
+    color: #000000 !important; /* Keep black on hover */
+    background-color: #e0f7fa; /* Light cyan background on hover */
+}
+
+.section {
+    scroll-margin-top: 80px;
+}
+
+/* Animations */
+.animate-fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeIn 1s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    0% { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+.animate-slide-in {
+    opacity: 0;
+    transform: translateX(-50px);
+    animation: slideIn 0.8s ease-out forwards;
+}
+
+@keyframes slideIn {
+    0% { opacity: 0; transform: translateX(-10px); }
+    100% { opacity: 1; transform: translateX(0); }
+}
+
+.animate-scale {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.animate-scale:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Scroll Indicator Visible/Hidden */
+.scroll-indicator {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.scroll-indicator.hidden {
+    opacity: 0;
+    transform: translate(-50%, 20px);
+    pointer-events: none;
+}
+
+/* Scroll-Triggered Animation */
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.animate-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Logo Styling */
+.logo {
+    width: 80px;
+    height: 70px;
+    background-image: url('../img/logo-removebg-preview (3).png');
+    background-size: cover;
+    background-position: center;
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+}
+
+.logo:hover {
+    transform: scale(1.1);
+}
+
+/* Menu Toggle Button */
+#menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+    border: 1px solid rgb(8, 8, 8);
+    border-radius: 9999px;
+    padding: 0.5rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease-in-out;
+    color: black !important;
+}
+
+#menu-toggle:hover {
+    background-color: rgb(109, 134, 183);
+    transform: scale(1.1);
+}
+
+/* Dropdown Separator */
+.dropdown-menu hr {
+    margin: 0.5rem 0;
+    border-color: #040404;
+}
+
+/* Card Hover Effect */
+.vehicle-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.vehicle-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Typing Animation */
+#typing-text {
+    min-height: 2rem;
+    white-space: nowrap;
+    color: black;
+}
+
+/* Transparent Rectangle */
+.transparent-rectangle {
+    background-color: transparent;
+    border: none;
+    padding: 1rem;
+    box-shadow: none;
+}
+
+/* Full-Screen Sections */
+section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Navbar */
+nav {
+    background-color: #2563eb;
+    color: white;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+nav a {
+    color: white;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: #cbd5e1;
+}
+
+/* Hero Section */
+#home {
+    background: linear-gradient(to right, #6b46c1, #3182ce);
+    color: white;
+}
+
+/* Footer */
+footer {
+    background-color: #1e293b;
+    color: white;
+}
+
+footer a {
+    color: #94a3b8;
+    transition: color 0.3s ease;
+}
+
+footer a:hover {
+    color: #f8fafc;
+}
+
+/* Navbar hide/show with transparency */
+#site-navbar {
+    transform: translateY(0);
+    opacity: 1;
+    transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+#site-navbar.nav-hidden {
+    transform: translateY(-100%);
+    opacity: 0;
+    pointer-events: none; /* Prevent interaction while hidden */
+}
+
